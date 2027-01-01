@@ -18,13 +18,14 @@ def create_quality_pie_chart(df, output_directory):
     # Pie chart: Dataset completeness
     plt.figure(figsize=(7, 7))
 
-    plt.pie(
-        [present_cells, missing_cells],
-        labels=["Present Values", "Missing Values"],
-        autopct="%1.1f%%",
-        startangle=90,
-        explode=(0, 0.1)
-    )
+    values = [present_cells, missing_cells]
+    labels = ["Present Values", "Missing Values"]
+
+    # A zero-size slice makes the labels overlap
+    if missing_cells == 0:
+        values, labels = values[:1], labels[:1]
+
+    plt.pie(values, labels=labels, autopct="%1.1f%%", startangle=90)
 
     plt.title("Dataset Data Quality")
     plt.savefig(

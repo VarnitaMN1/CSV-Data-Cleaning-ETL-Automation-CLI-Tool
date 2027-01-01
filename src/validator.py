@@ -1,3 +1,6 @@
+import pandas as pd
+
+
 def validate_dataset(df):
     issues = []
 
@@ -20,9 +23,9 @@ def validate_dataset(df):
         )
 
     if "Age" in df.columns:
-        invalid_age = (
-            (df["Age"] < 0) | (df["Age"] > 120)
-        ).sum()
+        age = pd.to_numeric(df["Age"], errors="coerce")
+        not_numeric = age.isna() & df["Age"].notna()
+        invalid_age = (not_numeric | (age < 0) | (age > 120)).sum()
 
         if invalid_age > 0:
             issues.append(
@@ -30,11 +33,13 @@ def validate_dataset(df):
             )
 
     if "Salary" in df.columns:
-        invalid_salary = (df["Salary"] < 0).sum()
+        salary = pd.to_numeric(df["Salary"], errors="coerce")
+        not_numeric = salary.isna() & df["Salary"].notna()
+        invalid_salary = (not_numeric | (salary < 0)).sum()
 
         if invalid_salary > 0:
             issues.append(
-                f"Salary column contains {invalid_salary} negative values."
+                f"Salary column contains {invalid_salary} invalid values."
             )
 
     return issues
