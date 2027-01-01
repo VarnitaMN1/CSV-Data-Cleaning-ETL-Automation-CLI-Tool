@@ -45,12 +45,30 @@ In the menu, choose 1 to import (press Enter for the sample data),
 python -m unittest discover tests
 ```
 
+## Advantages
+
+- Removes duplicates and handles missing values in a few steps
+- Simple menu-driven interface
+- Modular code for loading, cleaning, validation, export and charts
+- Keeps the raw data unchanged by default
+- Marks filled values with `_was_filled` columns
+- Generates a JSON quality report and charts
+
 ## Limitations
 
-- Column names and city spelling rules are written into the code
-- Out-of-range values, such as an age of 150, are flagged but not changed
-- Filled values are estimates
+- Cleaning rules are tied to specific column names
+- Supports only CSV files
+- Requires manual menu selection
+- Filled values are estimates or placeholders and may affect analysis
+- Out-of-range values, such as an age of 150, are flagged but not corrected
+- Loads the whole file into memory, so very large files may be a problem
 
+## Future Improvements
+
+- Add command-line arguments for automated runs
+- Move cleaning rules into a config file
+- Support Excel input
+- Load cleaned data into a SQLite database
 
 IF the data is uncleaned
 <img width="888" height="971" alt="image" src="https://github.com/user-attachments/assets/6ab7ca5d-9a03-45c3-a798-0ceaccc19368" />
