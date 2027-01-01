@@ -52,9 +52,14 @@ def clean_dataset(df):
             )
             cleaned_df[column] = converted
 
-    # Remove duplicates before filling, so they do not skew median and mode
+          # Remove duplicates before filling, so they do not skew median and mode
     duplicates_removed = int(cleaned_df.duplicated().sum())
     cleaned_df = cleaned_df.drop_duplicates().reset_index(drop=True)
+
+    # Mark the values that are about to be filled
+    for column in list(cleaned_df.columns):
+        if cleaned_df[column].isnull().any() and not is_id_column(column):
+            cleaned_df[f"{column}_was_filled"] = cleaned_df[column].isnull()
 
     # Fill missing numeric values with median
     numeric_columns = cleaned_df.select_dtypes(include="number").columns
