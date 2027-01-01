@@ -28,7 +28,7 @@ CHART_DIRECTORY = PROJECT_ROOT / "reports" / "charts"
 
 
 def display_menu():
-    print("\n======================================")
+    print("======================================")
     print("     AUTOMATED DATA CLEANING & ETL")
     print("======================================")
     print("1. Import CSV Dataset")
@@ -40,7 +40,7 @@ def display_menu():
     print("7. Export Cleaned Dataset")
     print("8. Generate Data Quality Report & Charts")
     print("9. Exit")
-    print("======================================")
+    print("--------------------------------------")
 
 
 def main():
