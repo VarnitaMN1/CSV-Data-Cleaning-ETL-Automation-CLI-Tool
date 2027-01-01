@@ -1,0 +1,37 @@
+{
+    "generated_at": "2027-01-01T16:33:05.256606",
+    "total_rows": 980,
+    "total_columns": 5,
+    "column_names": [
+        "CustomerID",
+        "Name",
+        "Age",
+        "Salary",
+        "City"
+    ],
+    "missing_values": {
+        "CustomerID": 0,
+        "Name": 0,
+        "Age": 0,
+        "Salary": 0,
+        "City": 0
+    },
+    "total_missing_values": 0,
+    "duplicate_records": 0,
+    "data_types": {
+        "CustomerID": "int64",
+        "Name": "str",
+        "Age": "float64",
+        "Salary": "float64",
+        "City": "str"
+    },
+    "cleaning_statistics": {
+        "rows_before": 1000,
+        "rows_after": 980,
+        "missing_before": 192,
+        "missing_after": 0,
+        "duplicates_removed": 20,
+        "rows_removed": 20
+    },
+    "validation_issues": []
+}
