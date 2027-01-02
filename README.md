@@ -9,6 +9,38 @@ A menu-driven Python tool that profiles, cleans, validates and exports CSV data.
 - Export the cleaned dataset as CSV
 - Generate a JSON quality report and charts
 
+
+## Command Promp
+
+python --version
+
+python -m pip --version
+
+mkdir DataCleaningETL
+cd DataCleaningETL
+
+python -m venv venv
+
+venv\Scripts\activate
+
+python -m pip install pandas numpy matplotlib seaborn openpyxl
+
+pip freeze > requirements.txt
+
+python src/main.py
+
+python pandas etl data-cleaning matplotlib cli data-analysis
+
+python -m unittest discover tests
+
+
+
+
+
+
+
+
+
 ## Sample results
 
 | Measure | Before | After |
